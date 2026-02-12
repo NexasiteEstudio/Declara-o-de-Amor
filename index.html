@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Declaração de Amor</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: #eee;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(0,0,0,0.8);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid #ff69b4;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ff69b4;
+    }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ff69b4; }
+
+    section {
+      padding: 80px 20px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+      position: relative;
+      z-index: 1;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    /* ==== Imagens Românticas / Lua / Rosas / Nebulosas ==== */
+    #inicio {
+      background: url("https://img.freepik.com/fotos-gratis/via-lactea-brilha-acima-do-pico-da-montanha-ao-entardecer-gerado-por-ia_188544-19863.jpg?semt=ais_wordcount_boost&w=740&q=80") center/cover no-repeat;
+    }
+    #voce {
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTgA6JIBEa2mErjGQ0Mh0LLUanSauduD8E-A&s") center/cover no-repeat;
+    }
+    #nosso-amor {
+      background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS43RIm-g0_ZNOSnLS_0n2MBaBGyN413AmAZg&s") center/cover no-repeat;
+    }
+    #estrelas {
+      background: url("https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=90") center/cover no-repeat;
+    }
+    #final {
+      background: url("https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=90") center/cover no-repeat;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 800px;
+      box-shadow: 0 0 25px rgba(255,105,180,0.3);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1.5s ease;
+    }
+
+    h2 { font-size: 2.5rem; margin-bottom: 20px; color: #ff69b4; }
+    p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; color: #fff; }
+
+    .frase-romantica {
+      font-size: 1.8rem;
+      color: #ffb6c1;
+      font-style: italic;
+      margin: 30px 0;
+      text-shadow: 0 0 10px rgba(255,105,180,0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .frase-lua {
+      font-size: 2rem;
+      color: #ffd700;
+      font-style: italic;
+      margin: 25px 0;
+      text-shadow: 0 0 15px rgba(255,215,0,0.7);
+    }
+
+    .frase-rosa {
+      font-size: 1.9rem;
+      color: #ff1493;
+      font-style: italic;
+      margin: 25px 0;
+      text-shadow: 0 0 15px rgba(255,20,147,0.6);
+    }
+
+    .frase-nebula {
+      font-size: 1.8rem;
+      color: #da70d6;
+      font-style: italic;
+      margin: 25px 0;
+      text-shadow: 0 0 15px rgba(218,112,214,0.7);
+    }
+
+    .btn {
+      background: #ff69b4;
+      color: #fff;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+      animation: pulse 2s infinite;
+    }
+    .btn:hover { background: #ff1493; transform: scale(1.05); }
+
+    /* ====== SEÇÃO FINAL COM EU TE AMO EM TODAS LÍNGUAS ====== */
+    .final-container {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      padding: 60px 20px;
+    }
+
+    .eu-te-amo-central {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #ff69b4;
+      text-shadow: 0 0 30px rgba(255,105,180,0.8), 0 0 60px rgba(255,105,180,0.4);
+      animation: heartbeat 1.5s ease-in-out infinite;
+      margin: 50px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .idiomas-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 30px;
+      opacity: 0.9;
+    }
+
+    .idioma {
+      font-size: 1.2rem;
+      color: #fff;
+      padding: 8px 16px;
+      background: rgba(255,105,180,0.2);
+      border-radius: 20px;
+      border: 1px solid rgba(255,105,180,0.4);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .idioma:nth-child(odd) { animation-delay: -1s; }
+    .idioma:nth-child(even) { animation-delay: -2s; }
+
+    /* ====== EFEITOS ====== */
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,105,180,0.5); }
+      to { text-shadow: 0 0 20px rgba(255,105,180,0.8), 0 0 30px rgba(255,105,180,0.4); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(255,105,180,0.5); }
+      50% { box-shadow: 0 0 25px rgba(255,105,180,0.8); }
+    }
+
+    /* Estrelas animadas */
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Imagens decorativas */
+    .decoracao {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 15px;
+      margin: 20px auto;
+      box-shadow: 0 0 20px rgba(255,105,180,0.5);
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #888;
+      border-top: 2px solid #ff69b4;
+    }
+
+    #topBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff69b4;
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      display: none;
+      box-shadow: 0 0 15px rgba(255,105,180,0.5);
+      transition: 0.3s;
+      z-index: 1000;
+    }
+    #topBtn:hover { background: #ff1493; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .eu-te-amo-central { font-size: 2.5rem; }
+      .idioma { font-size: 0.9rem; padding: 6px 12px; }
+      h2 { font-size: 1.8rem; }
+      .frase-romantica, .frase-lua, .frase-rosa, .frase-nebula { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Estrelas animadas no fundo -->
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <h1 class="logo">💕 Meu Amor</h1>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#voce">Você</a></li>
+        <li><a href="#nosso-amor">Nosso Amor</a></li>
+        <li><a href="#estrelas">Estrelas</a></li>
+        <li><a href="#final">Declaração</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="inicio">
+    <div class="card">
+      <h2>Você é Tudo Para Mim 💖</h2>
+      <p class="frase-romantica">"Sob o céu estrelado, encontrei a maior宝藏 do universo: você."</p>
+      <p>Bem-vinda ao meu coração. Aqui está uma declaração feita com todo o meu amor.</p>
+    </div>
+  </section>
+
+  <section id="voce">
+    <div class="card">
+      <h2>Você é Incrível ✨</h2>
+      <p class="frase-lua">🌙 "Você é mais bela que a lua cheia no céu da noite, brilhando forte, guiando meus passos e transformando qualquer escuridão em paz."</p>
+      <img src="https://img.freepik.com/fotos-gratis/a-lua-vista-durante-uma-fase-com-efeito-de-estilo-sepia_23-2151793483.jpg?semt=ais_hybrid&w=740&q=80" alt="Lua" class="decoracao">
+      
+      <p class="frase-rosa">🌹 "Você é mais radiante que mil rosas em plena primavera, colorindo o mundo inteiro com a luz do seu amor."</p>
+      <img src="https://i.pinimg.com/736x/82/fd/6c/82fd6c31a0d799c7ecd8bc6b9ea8d288.jpg" alt="Rosa" class="decoracao">
+      
+      <p class="frase-nebula">🌌 "Seus olhos são como nebulosas coloridas no infinito do universo… toda vez que eu os encaro, sinto vontade de me perder ali e nunca mais encontrar o caminho de volta."</p>
+      <p>Você é, sem dúvida, a pessoa mais incrível que já cruzou o meu caminho. Sua inteligência me admira, sua beleza me hipnotiza e o seu coração me conquista todos os dias… e é impossível não me apaixonar por você cada vez mais!</p>
+    </div>
+  </section>
+
+  <section id="nosso-amor">
+    <div class="card">
+      <h2>Nosso Amor é Eterno 💫</h2>
+      <p class="frase-romantica">"Cada estrela no céu marca um instante em que pensei em você — e, olhando para o infinito, percebo que meu coração nunca deixou de te amar nem por um segundo."</p>
+      <img src="https://images.unsplash.com/photo-1464802686167-b939a6910659?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Estrelas" class="decoracao">
+      <p class="frase-romantica">"Se cada vez que você passa pelo meu pensamento nascesse uma estrela, o céu já não suportaria tanto brilho — porque meu coração vive iluminado por você, a todo instante✨."</p>
+    </div>
+  </section>
+
+  <section id="estrelas">
+    <div class="card">
+      <h2>Constelações do Nosso Amor 🌟</h2>
+      <p class="frase-nebula">"Nosso amor brilha como as estrelas mais intensas da Via Láctea, iluminando até as noites mais escuras do meu mundo."</p>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStP7E9JIc8Uq8Ju_KE3ES7Hg60WEP79qSCKA&s" alt="Nebulosa" class="decoracao">
+      
+      <p class="frase-lua">"Amo você mais do que todas as estrelas do universo combinadas — porque, mesmo que o céu inteiro brilhe, nada se compara à luz que você acende dentro de mim."</p>
+      <p class="frase-rosa">"."Você é a rosa mais linda de todo o jardim da existência, aquela que floresce mesmo nas estações difíceis e perfuma a minha vida só por estar aqui.</p>
+    </div>
+  </section>
+
+  <section id="final">
+    <div class="card final-container">
+      <h2>💝 Eu Te Amo 💝</h2>
+      
+      <div class="eu-te-amo-central">
+        EU TE AMO
+      </div>
+      
+      <div class="idiomas-container">
+        <span class="idioma">I Love You 🇺🇸</span>
+        <span class="idioma">Te Amo 🇪🇸</span>
+        <span class="idioma">Je T'aime 🇫🇷</span>
+        <span class="idioma">Ich Liebe Dich 🇩🇪</span>
+        <span class="idioma">Ti Amo 🇮🇹</span>
+        <span class="idioma">Eu Te Amo 🇧🇷</span>
+        <span class="idioma">Te quiero 🇪🇸</span>
+        <span class="idioma">Amo Te 🇵🇹</span>
+        <span class="idioma">Saranghae 🇰🇷</span>
+        <span class="idioma">愛してる 🇯🇵</span>
+        <span class="idioma">爱你们 🇨🇳</span>
+        <span class="idioma">Я тебя люблю 🇷🇺</span>
+        <span class="idioma">Milují tě 🇨🇿</span>
+        <span class="idioma">Jag älskar dig 🇸🇪</span>
+        <span class="idioma">Kocham Cię 🇵🇱</span>
+        <span class="idioma">Te iubesc 🇷🇴</span>
+        <span class="idioma">Volim Te 🇭🇷</span>
+        <span class="idioma">Sʼahab ukʼuxik 🇬🇹</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>💕 Vc e Minha Flor.  💕</p>
+    <p></p>
+  </footer>
+
+  <button id="topBtn">↑</button>
+
+  <script>
+    // Criar estrelas animadas
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 100; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 2 + 's';
+      star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Revelar seções no scroll
+    const sections = document.querySelectorAll("section");
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const boxTop = sec.getBoundingClientRect().top;
+        if (boxTop < triggerBottom) sec.classList.add("visible");
+      });
+    };
+    window.addEventListener("scroll", revealOnScroll);
+    revealOnScroll();
+
+    // Botão topo
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 300) topBtn.style.display = "block";
+      else topBtn.style.display = "none";
+    });
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
